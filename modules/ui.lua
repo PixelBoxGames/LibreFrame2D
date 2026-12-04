@@ -104,62 +104,83 @@ end
 
 function UI:checkbox(text, value)
     assert(self.layout, "UI:checkbox can be called in beginWindow/endWindow")
-        local t = self.theme
-        local boxSize = 22
-        local x, y, w, h = self.layout.x, self.layout.y, self.layout.w, boxSize
-        local hover = isHovered(self.mouse.x, self.mouse.y, x, y, w, h)
+    local t = self.theme
+    local font = love.graphics.getFont()
+    local boxSize = 22
+    local x, y, w, h = self.layout.x, self.layout.y, self.layout.w, boxSize
+    local hover = isHovered(self.mouse.x, self.mouse.y, x, y, w, h)
 
-        if hover and self.mouse.clicked then
-            value = not value
-        end
+    if hover and self.mouse.clicked then
+        value = not value
+    end
 
-        love.graphics.setColor(hover and t.btnHover or t.btnNormal)
-        love.graphics.rectangle("fill", x, y, boxSize, boxSize, 4, 4)
-        love.graphics.setColor(t.border)
-        love.graphics.rectangle("line", x, y, boxSize, boxSize, 4, 4)
+    love.graphics.setColor(hover and t.btnHover or t.btnNormal)
+    love.graphics.rectangle("fill", x, y, boxSize, boxSize, 4, 4)
+    love.graphics.setColor(t.border)
+    love.graphics.rectangle("line", x, y, boxSize, boxSize, 4, 4)
 
-        if value then
-            love.graphics.setColor(t.accent)
-            love.graphics.rectangle("fill", x + 5, y + 5, boxSize - 10, boxSize - 10, 2, 2)
-        end
+    if value == true then
+        love.graphics.setColor(t.accent)
+        love.graphics.rectangle("fill", x + 5, y + 5, boxSize - 10, boxSize - 10, 2, 2)
+    end
 
-        local font = love.graphics.getFont()
+    if text then
         love.graphics.setColor(t.text)
-        love.graphics.print(text, x + boxSize + 10, y + (boxSize - font:getHeight()) / 2)
+        local textX = x + boxSize + 8
+        local textY = math.floor(y + (boxSize - font:getHeight()) / 2)
+        love.graphics.print(text, textX, textY)
+    end
 
-        self.layout.y = self.layout.y + h + t.spacing
-            return value
-        end
-
-        function UI:slider(text, value, min, max)
-            assert(self.layout, "UI:slider can be called in beginWindow/endWindow")
-            local t = self.theme
-            local font = love.graphics.getFont()
-
-            love.graphics.setColor(t.text)
-            love.graphics.print(string.format("%s: %.0f", text, value), self.layout.x, self.layout.y)
-            self.layout.y = self.layout.y + font:getHeight() + 4
-
-            local x, y, w, h = self.layout.x, self.layout.y, self.layout.w, 16
-            local hover = isHovered(self.mouse.x, self.mouse.y, x, y, w, h)
-
-            if hover and self.mouse.down then
-                local ratio = math.max(0, math.min(1, (self.mouse.x - x) / w))
-                value = min + ratio * (max - min)
-                end
-
-                love.graphics.setColor(t.btnNormal)
-                love.graphics.rectangle("fill", x, y, w, h, h / 2, h / 2)
-
-                local fillW = ((value - min) / (max - min)) * w
-                love.graphics.setColor(t.accent)
-                love.graphics.rectangle("fill", x, y, fillW, h, h / 2, h / 2)
-
-                self.layout.y = self.layout.y + h + t.spacing
+    self.layout.y = self.layout.y + h + t.spacing
     return value
 end
 
+function UI:slider(text, value, min, max)
+    assert(self.layout, "UI:slider can be called in beginWindow/endWindow")
+    local t = self.theme
+    local font = love.graphics.getFont()
+
+    local range = max - min
+    value = math.max(min, math.min(max, value))
+
+    love.graphics.setColor(t.text)
+    love.graphics.print(string.format("%s: %.0f", text, value), self.layout.x, self.layout.y)
+    self.layout.y = self.layout.y + font:getHeight() + 4
+
+    local x, y, w, h = self.layout.x, self.layout.y, self.layout.w, 16
+    local hover = isHovered(self.mouse.x, self.mouse.y, x, y, w, h)
+    local id = text
+
+    if hover and self.mouse.down and not self.activeItem then
+        self.activeItem = id
+    end
+
+    if self.activeItem == id then
+        if self.mouse.down then
+            local ratio = math.max(0, math.min(1, (self.mouse.x - x) / w))
+            value = min + ratio * range
+        else
+            self.activeItem = nil
+        end
+    end
+
+    love.graphics.setColor(t.btnNormal)
+    love.graphics.rectangle("fill", x, y, w, h, h / 2, h / 2)
+
+    -- Отрисовка заполненной части
+    local fillW = (range > 0) and ((value - min) / range) * w or 0
+    love.graphics.setColor(t.accent)
+    love.graphics.rectangle("fill", x, y, fillW, h, h / 2, h / 2)
+
+    self.layout.y = self.layout.y + h + t.spacing
+    return value
+end
+
+
 function UI:beginPanel(title, x, y, w, h)
+assert(type(x) == "number" and type(y) == "number", "beginPanel: x и y должны быть числами")
+assert(type(w) == "number" and type(h) == "number", "beginPanel: w и h должны быть числами")
+
 local t = self.theme
 love.graphics.setColor(t.windowBg)
 love.graphics.rectangle("fill", x, y, w, h)
@@ -169,8 +190,11 @@ love.graphics.rectangle("line", x, y, w, h)
 local offsetY = y + t.padding
 if title then
     local headerH = 26
+    local innerW = math.max(0, w - 2) -- Защита от отрицательной ширины
+    local innerH = math.max(0, math.min(headerH, h - 2))
+
     love.graphics.setColor(t.windowHeader)
-    love.graphics.rectangle("fill", x + 1, y + 1, w - 2, headerH)
+    love.graphics.rectangle("fill", x + 1, y + 1, innerW, innerH)
     love.graphics.setColor(t.border)
     love.graphics.line(x, y + headerH, x + w, y + headerH)
 
@@ -183,9 +207,10 @@ if title then
     self.layout = {
         x = x + 8,
         y = offsetY,
-        w = w - 16
+        w = math.max(0, w - 16)
     }
     end
+
 
     function UI:endPanel()
     self.layout = nil

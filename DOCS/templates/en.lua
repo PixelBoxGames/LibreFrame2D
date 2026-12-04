@@ -1,6 +1,8 @@
 return {
     scene = {
-        title = "Yay! I love testing!",
+        checker = "Toggle",
+        slider = "Slider",
+        title = "Yay! Tests!",
         lang_btn = "Change language"
     }
 }
