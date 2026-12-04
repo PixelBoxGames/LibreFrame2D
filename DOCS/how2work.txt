@@ -1,0 +1,8 @@
+[EN]
+JSON is not used for localization. Yes, of course, you can try to add JSON support, but LibreCore already has ready‑made native Lua support. By the way, the templates include localization templates. Everything is written in LuaJIT, as well as in the LOVE2D backend. It’s just that LibreCore was created to simplify work. In config.lua, you can specify the main window rules.
+
+[RU]
+Для локализации не используется JSON. Да безусловно вы можете попробовать сделать поддержку JSON, но в LibreCore уже есть уже готовая нативная поддержка луа. В шаблонах к слову есть шаблоны локализаций бтв.
+Все пишется на LuaJIT, а так же на бэкенде LOVE2D.
+Просто дело в том, что LibreCore создан для упрощения работы.
+В config.lua вы можете прописать основные правила окна.
