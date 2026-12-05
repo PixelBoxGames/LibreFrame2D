@@ -1,0 +1,21 @@
+FULL ROUND AROUND THE HEAD
+
++ What's new file
++ Advanced theme system
++ Updated template logic
++ Updated templates
++ Updated DOCS
++ Rebranding(LibreCore >> LibreFrame2D)
++ Added downdrop
++ Added input
+
+КРУГ ВОКРУГ ГОЛОВЫ
+
++ Файл "whatsnew"
++ Продвинутая система тем
++ Обновлена логика шаблонов
++ Обновлены шаблоны
++ Обновлены документации
++ Ребрендинг(LibreCore >> LibreFrame2D)
++ Добавлены падающие списки
++ Добавлены поля ввода
