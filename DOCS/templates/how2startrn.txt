@@ -1,0 +1,5 @@
+[RU]
+скопируйте содержимое в корневую папку проекта, из папки project высуньте файлы что бы они были в корне проекта. Вводите 'love .' и все буqдет работать! (Если вы уже скачали love2d, разумеется.)
+
+[EN]
+Copy the contents to the project root folder; move the files out of the project folder so that they are in the project root. Enter 'love .' and everything will work! (If you have already downloaded love2d, of course.)

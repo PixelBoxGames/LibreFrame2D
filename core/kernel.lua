@@ -1,4 +1,4 @@
-local Events = require("LibreCore.core.events")
+local Events = require("LibreFrame.core.events")
 
 local LibreCore = {
     version = "0.1.0",
