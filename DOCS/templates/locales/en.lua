@@ -7,6 +7,8 @@ return {
         theme_btn = "Change theme",
         input = "Input",
         favorite = "Your favorite number",
-        danger = "Red dangerous button"
+        danger = "Red dangerous button",
+        main_widg = "Main widget",
+        test_widg = "Scroll widget"
     }
 }

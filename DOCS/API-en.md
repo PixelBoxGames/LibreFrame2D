@@ -1,9 +1,10 @@
-# WORKING WITH THE API FOR LibreFrame2D
+
+WORKING WITH THE LibreFrame2D API
 
 
-## Configurations
+# Configuration
 
-Configuration is needed to set up the window itself:
+Configuration is used to set up the application window itself:
 ```lua
 function love.conf(t)
     t.window.title = "LibreFrame2D Project"
@@ -14,10 +15,11 @@ function love.conf(t)
     t.window.usedpiscale = true
 end
 ```
+[!NOTICE] The project is developing rapidly, and examples from this documentation may become outdated. If critical, everything will be fixed.
 
-## Main File
+# Main File
 
-In the main file, we write all the logic. In the templates folder, there is a main.lua file whose contents include the core essential features of the framework:
+The main file is where all the logic is written. Inside the templates folder, there is a main.lua file containing the core key features of the framework:
 ```lua
 local Libre = require("LibreFrame")
 local UI = Libre.ui
@@ -28,7 +30,7 @@ local Scene = {
     userName = "",
     selectedNum = 1,
     numbers = { "1", "2", "3" }
-}
+} 
 
 function Scene:enter()
     love.graphics.setFont(Libre.assets:font(15))
@@ -101,36 +103,36 @@ function love.keypressed(key)
 end
 ```
 
-## Languages
+# Languages
 
-A localization language is written as a Lua table. Example of Russian localization:
+A localization language is written as a Lua table. Example of a language file:
 ```lua
 return {
     scene = {
-        checker = "Переключатель",
-        slider = "Полоска",
-        title = "Ура тесты",
-        lang_btn = "Сменить язык",
-        theme_btn = "Сменить тему",
-        favorite = "Любимое число",
-        input = "Поле для ввода",
-        danger = "Опасная красная кнопочка"
+        checker = "Toggle",
+        slider = "Slider",
+        title = "Yay tests",
+        lang_btn = "Change language",
+        theme_btn = "Change theme",
+        favorite = "Favorite number",
+        input = "Input field",
+        danger = "Dangerous red button"
     }
 }
 ```
-To get text, we use the following function:
+To retrieve text, use the following function:
 ```lua
 t:t("scene.title")
 ```
-However, for this function to work, you need to write the following at the beginning of the file:
+For this function to work, you must add the following at the top of the file:
 ```lua
 local Libre = require("LibreFrame")
 ```
-and inside ```function Scene:enter()```, you need to write ```local t = Libre.i18n``` at the beginning.
+And at the beginning of function Scene:enter(), add local t = Libre.i18n.
 
-## Themes
+# Themes
 
-Themes work almost the same way as localization:
+Themes work almost identically to localization:
 ```lua
 function Scene:enter()
   ...
@@ -138,11 +140,11 @@ function Scene:enter()
   ...
 end
 ```
-You only need to explicitly declare it like this if you are going to directly fetch a value via ```s:get("")``` or switch the theme via ```s:setTheme("")```, because the framework can automatically change everything needed on its own. It is enough to simply specify the style:
+You only need to declare this explicitly if you are directly fetching theme properties via ```s:get("")``` or changing the theme via ```s:setTheme("")```, because the framework automatically handles theme switching everywhere else. You only need to specify the style:
 
 # UI and Its Usage
 
-Basically, the interface works like this:
+In general, the interface works like this:
 ```lua
 UI:type("text", values, "style")
 ```
@@ -151,32 +153,34 @@ UI:type("text", values, "style")
 
 Example:
 ```lua
-UI:button(t:t("scene.theme_btn"), "standart")
+UI:button(t:t("scene.theme_btn"), "standart", "assets/icons/person.png")
 ```
-1. text
-2. style (mostly "standart")
-For it to work, it is best to place the button inside an if statement, for example, like in the template for switching languages:
+1. Text
+2. Style (mostly "standart")
+3. Image (optional)
+To make it perform an action, wrap the button in an if statement, such as in the language-switching template:
 ```lua
-if UI:button(t:t("scene.lang_btn"), "standart") then
+if UI:button(t:t("scene.lang_btn"), "standart", "assets/icons/person.png") then
     local nextLang = (t.current == "ru") and "en" or "ru"
     t:setLocale(nextLang)
 end
 ```
-## Text
+
+## Label
 
 ```lua
-UI:label(t:t("scene.title"))
+UI:label(t:t("scene.title"), "assets/images/icon.png")
 ```
-Everything is extremely simple.
+Very straightforward—text and an optional image.
 
 ## Checkbox
 
 ```lua
 x = UI:checkbox(t:t("scene.checker"), x, "standart")
 ```
-1. The x variable is needed here because the interface updates every frame, and x also makes it easier to get the result
+1. The variable x is needed here because the UI updates every frame, and x makes it easy to store and retrieve the state
 2. Label text for the checkbox
-3. x is used for reasons clear to you
+3. x (current boolean value)
 4. Style
 
 ## Slider
@@ -186,9 +190,9 @@ x = UI:slider(t:t("scene.slider"), x, 0, 100, "standart")
 ```
 1. x is needed for the same reason as before
 2. Label text
-3. x - starting number. It is better to define its value in advance
-4. Min. number
-5. Max. number
+3. x — starting number (best to initialize its value beforehand)
+4. Minimum value
+5. Maximum value
 6. Style
 
 ## Dropdown List
@@ -197,30 +201,31 @@ x = UI:slider(t:t("scene.slider"), x, 0, 100, "standart")
 self.selected = UI:dropdown("table", self.table, self.selected, "standart")
 ```
 1. self.selected is used the same way as x
-2. self.table and "table" - names of the options table
-3. at the end - style
-To add options, there must be a scene table at the beginning:
-lua
+2. "table" (unique ID) and self.table (array of options)
+3. Style at the end
+To add options, define them in the scene table at the start:
+```lua
 local Scene = {
     ...
     selected = 1,
     table = { "1", "2", "3" }
     ...
 }
+```
 
 ## Input Field
 
->[!WARNING]
->The input field does not work in the most proper way
-lua
-```
+> [!WARNING]
+> The input field does not work in the most optimal way.
+
+```lua
 self.userText = UI:input("player_name", self.userText, t:t("scene.input"), "standart")
 ```
-How, where, and why to insert certain functions has been pointed out many times. I think you know what to do.
+How, where, and why to place these functions has been covered multiple times, so you should have a clear idea of what to do.
 
 ## Themes
 
-``` lua
+```lua
 return {
     windowBg     = { 0.94, 0.95, 0.97, 0.96 },
     windowHeader = { 0.87, 0.89, 0.92, 1.00 },
@@ -291,8 +296,7 @@ return {
             valueText   = { 0.88, 0.26, 0.26, 1.00 },
         },
     },
-
-        input = {
+    input = {
         standart = {
             bg          = { 0.98, 0.99, 1.00, 1.00 },
             bgFocus     = { 1.00, 1.00, 1.00, 1.00 },
@@ -340,17 +344,56 @@ return {
         }
     },
 
-
     radius       = 6,
     padding      = 12,
     spacing      = 8,
     itemHeight   = 34
 }
 ```
-This is an example of a light theme. Here you define what the colors should be, what paddings and border radiuses to use, and much more. As you can see, a "danger" subcategory is added to each category. You can create any subcategories; it is enough to replace "standart" with a custom "danger" when specifying the style.
+This is an example of a light theme. It defines colors, padding, corner radius, and more. As you can see, a "danger" subcategory is added to each widget category. You can create any custom subcategories—just replace "standart" with your custom name (like "danger") when passing the style argument.
+
+## Splitters
+
+Splitters are highly functional UI elements whose positions/sizes can be adjusted simply by dragging:
+```lua
+x = UI:splitter(id, orientation, pos, start, length, value, minVal, maxVal, invert)
+```
+## Tabs
+
+Tabs work almost like tabs in web browsers, file managers like Nautilus, and other applications:
+```lua
+activeId, closedId = UI:tabs(id, items, activeId, x, y, w, opts)
+```
+To make it work, first define the tabs as a table inside the scene:
+```lua
+local Scene = {
+  ...
+  tabs = {
+      { id = "first", title = "1", color = {0.22, 0.56, 0.96} },
+      { id = "second",  title = "2", color = {0.22, 0.72, 0.42} }
+  },
+  ...
+}
+```
+## Scroll Frames
+
+Scroll frames allow you to hold a large number of components that can be navigated simply by using the mouse wheel:
+```lua
+UI:beginScroll(id, x, y, w, h, opts)
+-- ... buttons, checkboxes, etc. ...
+UI:endScroll()
+```
+
+## Images
+
+You can display almost any image. Just specify the path, dimensions, and alignment. For example, the template uses a centered 120×120 icon:
+```lua
+UI:image("assets/images/icon.png", 120, 120, "center")
+```
 
 # Camera, File Handling, Scenes
 
+
 ## ATTENTION!
 
-Anything that has not been explained is in the testing stage and is recommended for testing purposes only!
+Anything that has not been explained here is currently in testing and is recommended for experimental use only!
