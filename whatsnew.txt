@@ -1,21 +1,19 @@
-FULL ROUND AROUND THE HEAD
-
-+ What's new file
-+ Advanced theme system
-+ Updated template logic
+UI S+
++ Added splitters
++ Added images
++ Added scroll frames
++ Added tabs
++ Improved upscaling handling (WIP)
++ Added ability to attach images to buttons and text
++ Updated documentation
 + Updated templates
-+ Updated DOCS
-+ Rebranding(LibreCore >> LibreFrame2D)
-+ Added downdrop
-+ Added input
 
-КРУГ ВОКРУГ ГОЛОВЫ
-
-+ Файл "whatsnew"
-+ Продвинутая система тем
-+ Обновлена логика шаблонов
+UI S+
++ Добавлены перегородки
++ Добавлены изображения
++ Добавлены скролл-фреймы
++ Добавлены вкладки
++ Улучшена работа с апскейлом(WIP)
++ Возможность добавления изображений к кнопкам и текстам
++ Обновлена документация
 + Обновлены шаблоны
-+ Обновлены документации
-+ Ребрендинг(LibreCore >> LibreFrame2D)
-+ Добавлены падающие списки
-+ Добавлены поля ввода
