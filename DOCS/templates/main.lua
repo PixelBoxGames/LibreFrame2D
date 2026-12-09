@@ -1,4 +1,4 @@
-local Libre = require("LibreFrame")
+local Libre = require("LibreFrame2D")
 local UI = Libre.ui
 local t  = Libre.i18n
 local Scene = {

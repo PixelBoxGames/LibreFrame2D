@@ -15,7 +15,7 @@ end
 ## Основной файл
 В основном файле мы и прописываем всю логику. В папке для шаблонов лежит файл main.lua, содержимое которое имеет основные важные фишки фреймворка - 
 ``` lua
-local Libre = require("LibreFrame")
+local Libre = require("LibreFrame2D")
 local UI = Libre.ui
 
 local Scene = {

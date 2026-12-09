@@ -21,7 +21,7 @@ end
 
 The main file is where all the logic is written. Inside the templates folder, there is a main.lua file containing the core key features of the framework:
 ```lua
-local Libre = require("LibreFrame")
+local Libre = require("LibreFrame2D")
 local UI = Libre.ui
 
 local Scene = {

@@ -1,4 +1,4 @@
-local themes = require("LibreFrame.modules.themes")
+local themes = require("LibreFrame2D.modules.themes")
 
 local UI = {
     core = nil,
